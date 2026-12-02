@@ -1,8 +1,8 @@
 //----------------------------------------------------------------------------------------------------------------------
-//	CURLSessionHTTPTransport.mm			©2026 Stevo Brock	All rights reserved.
+//	CHTTPTransport+URLSession.mm			©2026 Stevo Brock	All rights reserved.
 //----------------------------------------------------------------------------------------------------------------------
 
-#import "CURLSessionHTTPTransport.h"
+#import "CHTTPTransport.h"
 
 #import "CCoreFoundation.h"
 #import "SError-Apple.h"
@@ -10,9 +10,9 @@
 #import "Swift.h"
 
 //----------------------------------------------------------------------------------------------------------------------
-// MARK: CURLSessionHTTPTransport::Internals
+// MARK: CHTTPTransport::Internals
 
-class CURLSessionHTTPTransport::Internals {
+class CHTTPTransport::Internals {
 	// Task
 	public:
 		class Task : public CHTTPTransport::Task {
@@ -37,36 +37,35 @@ class CURLSessionHTTPTransport::Internals {
 
 //----------------------------------------------------------------------------------------------------------------------
 //----------------------------------------------------------------------------------------------------------------------
-// MARK: - CURLSessionHTTPTransport
+// MARK: - CHTTPTransport
 
 // MARK: Lifecycle methods
 
 //----------------------------------------------------------------------------------------------------------------------
-CURLSessionHTTPTransport::CURLSessionHTTPTransport()
+CHTTPTransport::CHTTPTransport()
 //----------------------------------------------------------------------------------------------------------------------
 {
 	mInternals = new Internals();
 }
 
 //----------------------------------------------------------------------------------------------------------------------
-CURLSessionHTTPTransport::~CURLSessionHTTPTransport()
+CHTTPTransport::~CHTTPTransport()
 //----------------------------------------------------------------------------------------------------------------------
 {
 	Delete(mInternals);
 }
 
-// MARK: CHTTPTransport methods
+// MARK: Instance methods
 
 //----------------------------------------------------------------------------------------------------------------------
-UInt32 CURLSessionHTTPTransport::getMaximumConcurrentRequests() const
+UInt32 CHTTPTransport::getMaximumConcurrentRequests() const
 //----------------------------------------------------------------------------------------------------------------------
 {
 	return (UInt32) mInternals->mURLSessionHTTPTransport.maximumConcurrentRequests;
 }
 
 //----------------------------------------------------------------------------------------------------------------------
-I<CHTTPTransport::Task> CURLSessionHTTPTransport::perform(const Request& request, CompletionProc completionProc,
-		void* userData)
+I<CHTTPTransport::Task> CHTTPTransport::perform(const Request& request, CompletionProc completionProc, void* userData)
 //----------------------------------------------------------------------------------------------------------------------
 {
 	// Setup
