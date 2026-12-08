@@ -78,9 +78,9 @@ extension FileHTTPEndpointRequest : HTTPEndpointRequestProcessURLResults {
 			// Handle results
 			if url != nil {
 				do {
-					// Move file
+					// Move file, replacing any existing file
 					try FileManager.default.create(Folder(self.destinationURL.deletingLastPathComponent()))
-					try FileManager.default.moveItem(at: url!, to: self.destinationURL)
+					try FileManager.default.move(File(url!), to: File(self.destinationURL))
 
 					// Call completion
 					self.completionProc(response, nil)

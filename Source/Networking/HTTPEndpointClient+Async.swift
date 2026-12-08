@@ -92,9 +92,9 @@ public extension HTTPEndpointClient {
 							}
 	}
 
-	// MARK: Private methods
+	// MARK: Internal methods
 	//------------------------------------------------------------------------------------------------------------------
-	private func queueInternal<T>(_ httpEndpointRequest :HTTPEndpointRequest, identifier :String,
+	internal func queueInternal<T>(_ httpEndpointRequest :HTTPEndpointRequest, identifier :String,
 			priority :Priority, setup :(_ resultProc :@escaping (Result<T, Error>) -> Void) -> Void) async throws -> T {
 		// Setup
 		let	continuation = LockingValue<CheckedContinuation<T, Error>?>(nil)

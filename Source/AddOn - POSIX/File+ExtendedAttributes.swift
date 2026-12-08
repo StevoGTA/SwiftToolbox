@@ -20,7 +20,7 @@ public extension File {
 	//------------------------------------------------------------------------------------------------------------------
 	func extendedAttributeNames() throws -> Set<String> {
 		// Query size
-#if os(macOS) || os(tvOS)
+#if os(macOS) || os(iOS) || os(tvOS)
 		var	size = listxattr(self.path, nil, 0, 0)
 #elseif os(Linux)
 		var	size = listxattr(self.path, nil, 0)
@@ -29,7 +29,7 @@ public extension File {
 
 		// Read data
 		let	buffer = UnsafeMutablePointer<Int8>.allocate(capacity: size)
-#if os(macOS) || os(tvOS)
+#if os(macOS) || os(iOS) || os(tvOS)
 		size = listxattr(self.path, buffer, size, 0)
 #elseif os(Linux)
 		size = listxattr(self.path, buffer, size)
@@ -64,7 +64,7 @@ public extension File {
 			// First, try to read into a buffer we expect to be plenty big enough
 			return withUnsafeTemporaryAllocation(of: CChar.self, capacity: maxByteCountIfPresent!) { buffer in
 				//
-#if os(macOS) || os(tvOS)
+#if os(macOS) || os(iOS) || os(tvOS)
 				let	byteCount = getxattr(self.path, name, buffer.baseAddress, maxByteCountIfPresent!, 0, 0)
 #elseif os(Linux)
 				let	byteCount = getxattr(self.path, name, buffer.baseAddress, maxByteCountIfPresent!)
@@ -74,7 +74,7 @@ public extension File {
 			}
 		} else {
 			// Query size
-#if os(macOS) || os(tvOS)
+#if os(macOS) || os(iOS) || os(tvOS)
 			var	size = getxattr(self.path, name, nil, 0, 0, 0)
 #elseif os(Linux)
 			var	size = getxattr(self.path, name, nil, 0)
@@ -84,7 +84,7 @@ public extension File {
 			// Read data
 			let	buffer = malloc(size)!
 			defer { free(buffer) }
-#if os(macOS) || os(tvOS)
+#if os(macOS) || os(iOS) || os(tvOS)
 			size = getxattr(self.path, name, buffer, size, 0, 0)
 #elseif os(Linux)
 			size = getxattr(self.path, name, buffer, size)
@@ -129,7 +129,7 @@ public extension File {
 		// Write data
 		let	result :Int32 = data.withUnsafeBytes()
 					{
-#if os(macOS) || os(tvOS)
+#if os(macOS) || os(iOS) || os(tvOS)
 						setxattr(self.path, name, $0.bindMemory(to: UInt8.self).baseAddress!, data.count, 0, 0)
 #elseif os(Linux)
 						setxattr(self.path, name, $0.bindMemory(to: UInt8.self).baseAddress!, data.count, 0)
@@ -153,7 +153,7 @@ public extension File {
 	//------------------------------------------------------------------------------------------------------------------
 	func remove(extendedAttributeNamed name :String) throws {
 		// Try to remove
-#if os(macOS) || os(tvOS)
+#if os(macOS) || os(iOS) || os(tvOS)
 		let	result = removexattr(self.path, name, 0)
 #elseif os(Linux)
 		let	result = removexattr(self.path, name)

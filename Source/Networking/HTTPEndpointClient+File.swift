@@ -24,4 +24,18 @@ public extension HTTPEndpointClient {
 		// Queue
 		queue(fileHTTPEndpointRequest, identifier: identifier, priority: priority)
 	}
+
+	//------------------------------------------------------------------------------------------------------------------
+	func queue(_ fileHTTPEndpointRequest :FileHTTPEndpointRequest, identifier :String = "",
+			priority :Priority = .normal) async throws -> HTTPURLResponse {
+		// Queue and await
+		return try await queueInternal(fileHTTPEndpointRequest, identifier: identifier, priority: priority)
+				{ resultProc in
+					// Setup
+					fileHTTPEndpointRequest.completionProc = { response, error in
+						// Handle results
+						resultProc((error == nil) ? .success(response!) : .failure(error!))
+					}
+				}
+	}
 }
