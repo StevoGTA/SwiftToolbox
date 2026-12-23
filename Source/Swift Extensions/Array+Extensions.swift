@@ -109,6 +109,16 @@ public extension Array {
 	}
 
 	//------------------------------------------------------------------------------------------------------------------
+	@discardableResult
+	mutating func insert(_ element :Element, beforeFirst proc :(_ element :Element) throws -> Bool) rethrows -> Int {
+		// Insert before the first element that passes, or at the end
+		let	index = try firstIndex(where: proc) ?? self.count
+		insert(element, at: index)
+
+		return index
+	}
+
+	//------------------------------------------------------------------------------------------------------------------
 	mutating func remove(for indexSet :IndexSet) {
 		// From https://stackoverflow.com/questions/26173565/removeobjectsatindexes-for-swift-arrays
 		// Preflight
