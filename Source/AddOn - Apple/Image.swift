@@ -517,12 +517,16 @@ class Image {
 				uti = kUTTypeJPEG
 
 			case .heic:
-				// HEIC
-				if #available(OSX 10.13, *) {
-					// HEIC only available on macOS 10.13 and later
+				// HEIC - only available on macOS 10.13 and later, and macOS 10.13 rounds an odd width or height down
+				//	to even, damaging the image
+				if #available(OSX 10.14, *) {
+					// macOS 10.14 and later
+					uti = AVFileType.heic as CFString
+				} else if #available(OSX 10.13, *), (cgImage.width % 2 == 0) && (cgImage.height % 2 == 0) {
+					// macOS 10.13 with even dimensions
 					uti = AVFileType.heic as CFString
 				} else {
-					// Pre-macOS 10.13
+					// Pre-macOS 10.13, or macOS 10.13 with an odd dimension
 					uti = kUTTypeJPEG
 				}
 		}
